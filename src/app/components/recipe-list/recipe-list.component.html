@@ -1,0 +1,127 @@
+<div class="recipe-list-container">
+  <header class="header">
+    <div class="header-content">
+      <h1>🍳 Recipe Collection</h1>
+      <p>Discover and share amazing recipes</p>
+    </div>
+  </header>
+
+  <section class="search-section">
+    <div class="search-container">
+      <div class="search-input-group">
+        <input 
+          type="text" 
+          placeholder="Search recipes"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          class="search-input"
+        >
+        @if (searchQuery()) {
+          <button (click)="clearSearch()" class="clear-btn" title="Clear search">
+            ✕
+          </button>
+        }
+      </div>
+      
+      <div class="filter-buttons">
+        <button 
+          (click)="toggleFavoritesFilter()" 
+          class="filter-btn"
+          [class.active]="showFavoritesOnly()"
+        >
+          @if (showFavoritesOnly()) {
+            ⭐ Show All
+          } @else {
+            ⭐ Favorites Only
+          }
+        </button>
+        
+        <a routerLink="/add-recipe" class="add-recipe-btn">
+          ➕ Add Recipe
+        </a>
+      </div>
+    </div>
+  </section>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading recipes...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error">
+      <p>❌ {{ error() }}</p>
+      <button (click)="recipeService.loadRecipes()" class="retry-btn">
+        Try Again
+      </button>
+    </div>
+  }
+
+  @if (!loading() && !error()) {
+    <section class="recipes-section">
+      @if (recipes().length === 0) {
+        <div class="no-recipes">
+          <h3>No recipes found</h3>
+          <p>
+            @if (searchQuery() || showFavoritesOnly()) {
+              Try adjusting your search or filters
+            } @else {
+              Be the first to add a recipe!
+            }
+          </p>
+          @if (!searchQuery() && !showFavoritesOnly()) {
+            <a routerLink="/add-recipe" class="add-first-recipe-btn">
+              Add Your First Recipe
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="recipes-grid">
+          @for (recipe of recipes(); track recipe.id) {
+            <div class="recipe-card">
+              <div class="recipe-image">
+                <img [src]="recipe.imageUrl" [alt]="recipe.title">
+                <button 
+                  (click)="toggleFavorite(recipe)"
+                  class="favorite-btn"
+                  [class.favorited]="recipe.isFavorite"
+                  [title]="recipe.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+                >
+                  ⭐
+                </button>
+              </div>
+              
+              <div class="recipe-content">
+                <h3 class="recipe-title">{{ recipe.title }}</h3>
+                <p class="recipe-description">{{ recipe.description }}</p>
+                
+                <div class="recipe-meta">
+                  <span class="ingredient-count">
+                    {{ recipe.ingredients.length }} ingredients
+                  </span>
+                  <span class="created-date">
+                    {{ recipe.createdAt | date:'MMM d, y' }}
+                  </span>
+                </div>
+                
+                <div class="recipe-actions">
+                  <a [routerLink]="['/recipe', recipe.id]" class="view-btn">
+                    View Recipe
+                  </a>
+                  <a [routerLink]="['/edit-recipe', recipe.id]" class="edit-btn">
+                    Edit
+                  </a>
+                  <button (click)="deleteRecipe(recipe.id)" class="delete-btn">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

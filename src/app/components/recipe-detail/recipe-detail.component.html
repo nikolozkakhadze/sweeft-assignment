@@ -1,0 +1,105 @@
+<div class="recipe-detail-container">
+   @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading recipe...</p>
+    </div>
+  }
+
+   @if (error()) {
+    <div class="error">
+      <h2>❌ {{ error() }}</h2>
+      <button (click)="goBack()" class="back-btn">
+        ← Back to Recipes
+      </button>
+    </div>
+  }
+
+   @if (recipe() && !loading() && !error()) {
+    <div class="recipe-detail">
+      <div class="recipe-header">
+        <button (click)="goBack()" class="back-btn">
+          ← Back to Recipes
+        </button>
+        
+        <div class="recipe-actions">
+          <button 
+            (click)="toggleFavorite()"
+            class="favorite-btn"
+            [class.favorited]="recipe()!.isFavorite"
+            [title]="recipe()!.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+          >
+            ⭐ {{ recipe()!.isFavorite ? 'Favorited' : 'Add to Favorites' }}
+          </button>
+          
+          <a [routerLink]="['/edit-recipe', recipe()!.id]" class="edit-btn">
+            ✏️ Edit Recipe
+          </a>
+          
+          <button (click)="deleteRecipe()" class="delete-btn">
+            🗑️ Delete
+          </button>
+        </div>
+      </div>
+
+      <div class="recipe-image-section">
+        <img [src]="recipe()!.imageUrl" [alt]="recipe()!.title" class="recipe-image">
+      </div>
+
+      <div class="recipe-info">
+        <h1 class="recipe-title">{{ recipe()!.title }}</h1>
+        <p class="recipe-description">{{ recipe()!.description }}</p>
+        
+        <div class="recipe-meta">
+          <span class="created-date">
+            📅 Created: {{ recipe()!.createdAt | date:'fullDate' }}
+          </span>
+          <span class="ingredient-count">
+            🥘 {{ recipe()!.ingredients.length }} ingredients
+          </span>
+          <span class="instruction-count">
+            📝 {{ recipe()!.instructions.length }} steps
+          </span>
+        </div>
+      </div>
+
+      <section class="ingredients-section">
+        <h2>🥘 Ingredients</h2>
+        <ul class="ingredients-list">
+          @for (ingredient of recipe()!.ingredients; track $index) {
+            <li class="ingredient-item">
+              <span class="ingredient-checkbox">☐</span>
+              <span class="ingredient-text">{{ ingredient }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="instructions-section">
+        <h2>📝 Instructions</h2>
+        <ol class="instructions-list">
+          @for (instruction of recipe()!.instructions; track $index) {
+            <li class="instruction-item">
+              <span class="step-number">{{ $index + 1 }}</span>
+              <span class="instruction-text">{{ instruction }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <div class="bottom-actions">
+        <button (click)="toggleFavorite()" class="favorite-btn-large">
+          @if (recipe()!.isFavorite) {
+            ⭐ Remove from Favorites
+          } @else {
+            ⭐ Add to Favorites
+          }
+        </button>
+        
+        <a [routerLink]="['/edit-recipe', recipe()!.id]" class="edit-btn-large">
+          ✏️ Edit Recipe
+        </a>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,196 @@
+<div class="recipe-form-container">
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>
+        @if (isEditMode()) {
+          Loading recipe for editing...
+        } @else {
+          Preparing form...
+        }
+      </p>
+    </div>
+  }
+
+  @if (!loading()) {
+    <div class="recipe-form">
+      <div class="form-header">
+        <h1>
+          @if (isEditMode()) {
+            ✏️ Edit Recipe
+          } @else {
+            ➕ Add New Recipe
+          }
+        </h1>
+        <p>
+          @if (isEditMode()) {
+            Update your recipe details below
+          } @else {
+            Share your delicious recipe with the community
+          }
+        </p>
+      </div>
+
+      <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()" class="form">
+        <section class="form-section">
+          <h2>📝 Basic Information</h2>
+          
+          <div class="form-group">
+            <label for="title">Recipe Title *</label>
+            <input 
+              type="text" 
+              id="title" 
+              formControlName="title" 
+              placeholder="Enter recipe title"
+              class="form-input"
+              [class.error]="hasError('title', 'required') || hasError('title', 'minlength')"
+            >
+            @if (hasError('title', 'required')) {
+              <span class="error-message">Recipe title is required</span>
+            }
+            @if (hasError('title', 'minlength')) {
+              <span class="error-message">Title must be at least 3 characters long</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description *</label>
+            <textarea 
+              id="description" 
+              formControlName="description" 
+              placeholder="Describe your recipe..."
+              rows="3"
+              class="form-textarea"
+              [class.error]="hasError('description', 'required') || hasError('description', 'minlength')"
+            ></textarea>
+            @if (hasError('description', 'required')) {
+              <span class="error-message">Description is required</span>
+            }
+            @if (hasError('description', 'minlength')) {
+              <span class="error-message">Description must be at least 10 characters long</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="imageFile">Recipe Image *</label>
+            <input 
+              type="file" 
+              id="imageFile"
+              accept="image/*"
+              (change)="onFileSelected($event)"
+              class="form-input"
+              [class.error]="hasError('imageUrl', 'required')"
+            >
+            @if (hasError('imageUrl', 'required')) {
+              <span class="error-message">Image is required</span>
+            }
+            
+            @if (imagePreview()) {
+              <div class="image-preview">
+                <img [src]="imagePreview()!" [alt]="recipeForm.get('title')?.value || 'Recipe preview'" class="preview-image">
+                <p class="preview-text">Image Preview</p>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-header">
+            <h2>🥘 Ingredients</h2>
+            <button type="button" (click)="addIngredient()" class="add-btn">
+              ➕ Add Ingredient
+            </button>
+          </div>
+          
+          <div formArrayName="ingredients" class="ingredients-list">
+            @for (ingredient of ingredients.controls; track $index) {
+              <div class="ingredient-item">
+                <div class="ingredient-row">
+                  <input 
+                    type="text" 
+                    [formControlName]="$index" 
+                    placeholder="Enter ingredient (e.g., 2 cups flour)"
+                    class="form-input ingredient-input"
+                    [class.error]="hasArrayError('ingredients', $index, 'required')"
+                    aria-label="Ingredient"
+                  >
+                  @if (ingredients.length > 1) {
+                    <button 
+                      type="button" 
+                      (click)="removeIngredient($index)" 
+                      class="remove-btn"
+                      title="Remove ingredient"
+                      aria-label="Remove ingredient"
+                    >
+                      ✕
+                    </button>
+                  }
+                </div>
+                @if (hasArrayError('ingredients', $index, 'required')) {
+                  <span class="error-message">Ingredient is required</span>
+                }
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-header">
+            <h2>📝 Instructions</h2>
+            <button type="button" (click)="addInstruction()" class="add-btn">
+              ➕ Add Step
+            </button>
+          </div>
+          
+          <div formArrayName="instructions" class="instructions-list">
+            @for (instruction of instructions.controls; track $index) {
+              <div class="instruction-item">
+                <div class="step-number">{{ $index + 1 }}</div>
+                <div class="instruction-row">
+                  <textarea 
+                    [formControlName]="$index" 
+                    placeholder="Describe this step..."
+                    rows="3"
+                    class="form-textarea instruction-textarea"
+                    [class.error]="hasArrayError('instructions', $index, 'required')"
+                    aria-label="Instruction"
+                  ></textarea>
+                  @if (instructions.length > 1) {
+                    <button 
+                      type="button" 
+                      (click)="removeInstruction($index)" 
+                      class="remove-btn"
+                      title="Remove step"
+                      aria-label="Remove step"
+                    >
+                      ✕
+                    </button>
+                  }
+                </div>
+              </div>
+              @if (hasArrayError('instructions', $index, 'required')) {
+                <span class="error-message">Instruction is required</span>
+              }
+            }
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="button" (click)="onCancel()" class="cancel-btn">
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            class="submit-btn"
+          >
+            @if (isEditMode()) {
+              💾 Update Recipe
+            } @else {
+              ➕ Create Recipe
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

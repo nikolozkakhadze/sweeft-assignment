@@ -1,0 +1,36 @@
+{
+  "recipes": [
+    {
+      "id": "1759748187518",
+      "title": "Khachapuri",
+      "description": "Khachapuri is a traditional Georgian cheese-filled bread, often baked until golden and topped with butter and a soft egg in the center",
+      "imageUrl": "https://www.carolinescooking.com/wp-content/uploads/2023/03/imeruli-khachapuri-featured-pic-sq-500x375.jpg",
+      "ingredients": [
+        "cheese",
+        "dough",
+        "egg"
+      ],
+      "instructions": [
+        "Khachapuri is made by filling soft yeast dough with melted Georgian cheese, baking it into a golden boat shape, and topping it with butter and a runny egg before serving."
+      ],
+      "isFavorite": true,
+      "createdAt": "2025-10-06T10:56:27.518Z"
+    },
+    {
+      "id": "1759748678948",
+      "title": "Khinkali",
+      "description": "Khinkali is a traditional Georgian dumpling filled with spiced meat and broth, boiled until tender, and eaten by hand with the top knot left on the plate",
+      "imageUrl": "https://cdn.tasteatlas.com/Images/Dishes/d9ae0ef06bc54f7cb4e6b5b928bc6f41.jpg?m=facebook",
+      "ingredients": [
+        "ground beef",
+        "dough",
+        "onion"
+      ],
+      "instructions": [
+        "Mix flour, water, and salt into a soft dough, roll it thin, and cut circles; fill each with seasoned meat and a bit of broth, twist the edges into a pouch, then boil until they float and serve hot with black pepper"
+      ],
+      "isFavorite": false,
+      "createdAt": "2025-10-06T11:04:38.948Z"
+    }
+  ]
+}
